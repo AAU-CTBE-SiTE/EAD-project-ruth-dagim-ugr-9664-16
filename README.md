@@ -38,4 +38,24 @@ Each data service will have its own PostgreSQL database.
 Config Server, Eureka and Jaeger support all services.
 
 ## Status
-Design and project setup.
+- [x] Eureka server
+- [x] API gateway (registers with Eureka, no routes yet)
+- [ ] Config server
+- [ ] Auth, catalog, loan and AI services
+- [ ] Frontend
+- [ ] Docker, CI and tracing
+
+## Run what is built so far
+Requires Java 21. Run each in its own PowerShell window, Eureka first.
+
+```powershell
+cd eureka-server
+.\mvnw.cmd spring-boot:run
+```
+
+```powershell
+cd api-gateway
+.\mvnw.cmd spring-boot:run
+```
+
+Eureka dashboard: http://localhost:8761
