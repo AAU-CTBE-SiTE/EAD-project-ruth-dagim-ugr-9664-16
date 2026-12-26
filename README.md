@@ -40,7 +40,7 @@ Config Server, Eureka and Jaeger support all services.
 ## Status
 - [x] Eureka server
 - [x] API gateway (registers with Eureka, no routes yet)
-- [ ] Config server
+- [x] Config server
 - [ ] Auth, catalog, loan and AI services
 - [ ] Frontend
 - [ ] Docker, CI and tracing
@@ -50,6 +50,11 @@ Requires Java 21. Run each in its own PowerShell window, Eureka first.
 
 ```powershell
 cd eureka-server
+.\mvnw.cmd spring-boot:run
+```
+
+```powershell
+cd config-server
 .\mvnw.cmd spring-boot:run
 ```
 
