@@ -2,6 +2,18 @@
 
 EAD Final Capstone: Spring Boot microservices, Spring AI and React.
 
+## About the project
+A library management system where members find and reserve books,
+and librarians manage lending from reservation to return.
+
+Planned features:
+- Members search the catalog, reserve books and see their loans and fines.
+- Librarians manage book copies, hand out reserved books and record returns.
+- Admins manage user accounts and roles.
+- Late returns are marked overdue and charged a fine.
+- An AI assistant answers questions like "Which of my books are due this week?"
+  using only that member's own data.
+
 ## Planned services
 - api-gateway, eureka-server, config-server
 - auth-user-service: login, JWT, roles (ADMIN, LIBRARIAN, MEMBER)
