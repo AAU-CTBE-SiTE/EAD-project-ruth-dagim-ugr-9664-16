@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 @Table(name = "users")
 public class AppUser {
     public enum Role { ADMIN, LIBRARIAN, MEMBER }
-
+    public void setRole(Role role) { this.role = role; }
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(unique = true, nullable = false)
