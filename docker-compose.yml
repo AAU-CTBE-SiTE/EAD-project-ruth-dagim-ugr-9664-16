@@ -28,7 +28,17 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d catalogdb"]
       interval: 5s
       retries: 10
-
+  loan-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: loandb
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5435:5432"
+    volumes:
+      - loan-data:/var/lib/postgresql/data
 volumes:
   auth-data:
   catalog-data:
+  loan-data:
