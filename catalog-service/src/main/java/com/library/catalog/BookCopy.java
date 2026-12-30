@@ -8,17 +8,19 @@ public class BookCopy {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long bookId;
+    @ManyToOne(optional = false)
+    private Book book;
     @Enumerated(EnumType.STRING)
     private Status status = Status.AVAILABLE;
 
     protected BookCopy() {}
 
-    public BookCopy(Long bookId) {
-        this.bookId = bookId;
+    public BookCopy(Book book) {
+        this.book = book;
     }
 
     public Long getId() { return id; }
-    public Long getBookId() { return bookId; }
+    public Long getBookId() { return book.getId(); }
     public Status getStatus() { return status; }
+    public void setStatus(Status status) { this.status = status; }
 }

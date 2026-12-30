@@ -8,6 +8,13 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/books/{bookId}/copies")
 public class CopyController {
+
+    record CopyResponse(Long id, Long bookId, String status) {
+        static CopyResponse from(BookCopy c) {
+            return new CopyResponse(c.getId(), c.getBookId(), c.getStatus().name());
+        }
+    }
+
     private final BookCopyRepository copies;
     private final BookRepository books;
 
@@ -17,16 +24,15 @@ public class CopyController {
     }
 
     @GetMapping
-    public List<BookCopy> list(@PathVariable Long bookId) {
-        return copies.findByBookId(bookId);
+    public List<CopyResponse> list(@PathVariable Long bookId) {
+        return copies.findByBook_Id(bookId).stream().map(CopyResponse::from).toList();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BookCopy add(@PathVariable Long bookId) {
-        if (!books.existsById(bookId)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Book not found");
-        }
-        return copies.save(new BookCopy(bookId));
+    public CopyResponse add(@PathVariable Long bookId) {
+        Book book = books.findById(bookId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Book not found"));
+        return CopyResponse.from(copies.save(new BookCopy(book)));
     }
 }
