@@ -8,7 +8,7 @@ public class BookCopy {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false)   // many copies belong to one book
     private Book book;
     @Enumerated(EnumType.STRING)
     private Status status = Status.AVAILABLE;
@@ -21,6 +21,7 @@ public class BookCopy {
 
     public Long getId() { return id; }
     public Long getBookId() { return book.getId(); }
+    public String getTitle() { return book.getTitle(); }
     public Status getStatus() { return status; }
     public void setStatus(Status status) { this.status = status; }
 }

@@ -12,7 +12,15 @@ public class CopyStatusController {
     public CopyStatusController(BookCopyRepository copies) {
         this.copies = copies;
     }
+    record CopyInfo(Long id, String title) {}
 
+    // tells other services which book a copy belongs to
+    @GetMapping
+    public CopyInfo info(@PathVariable Long id) {
+        BookCopy copy = copies.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Copy not found"));
+        return new CopyInfo(copy.getId(), copy.getTitle());
+    }
     @PutMapping("/reserve")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void reserve(@PathVariable Long id) {
