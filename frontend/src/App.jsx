@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, NavLink, useNavigate } from 'react-router-dom'
 import { api } from './api'
+import Books from './Books'
+import Loans from './Loans'
 
 function Login() {
   const [username, setUsername] = useState('')
@@ -42,19 +44,24 @@ function Login() {
   )
 }
 
-function Home() {
+// sidebar + the page we are on
+function Layout({ page: Page }) {
   const navigate = useNavigate()
+  const role = localStorage.getItem('role')
   if (!localStorage.getItem('token')) return <Navigate to="/login" />
 
-  function logout() {
-    localStorage.clear()
-    navigate('/login')
-  }
-
   return (
-      <div className="p-8">
-        <h1 className="text-2xl font-bold">Welcome, {localStorage.getItem('role')}</h1>
-        <button onClick={logout} className="mt-4 rounded-lg bg-slate-800 px-4 py-2 text-white">Logout</button>
+      <div className="flex min-h-screen bg-slate-100">
+        <aside className="w-52 space-y-4 bg-slate-800 p-6 text-white">
+          <p className="text-xl font-bold">Library</p>
+          <NavLink className="block" to="/">Books</NavLink>
+          <NavLink className="block" to="/loans">Loans</NavLink>
+          <p className="text-sm text-slate-400">{role}</p>
+          <button onClick={() => { localStorage.clear(); navigate('/login') }}>Logout</button>
+        </aside>
+        <main className="flex-1 p-8">
+          <Page staff={role !== 'MEMBER'} />
+        </main>
       </div>
   )
 }
@@ -64,7 +71,8 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Layout key="books" page={Books} />} />
+          <Route path="/loans" element={<Layout key="loans" page={Loans} />} />
         </Routes>
       </BrowserRouter>
   )
